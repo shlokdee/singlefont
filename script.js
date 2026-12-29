@@ -80,3 +80,22 @@ function markbounds(){
     ctx.lineTo(500,600);
     ctx.stroke()
 }
+const letter=document.getElementById("letter");
+function save(){
+    letter.value=String.fromCharCode(letter.value.charCodeAt(0)+1)
+    console.log(converttosvg(strokes,800,800,letter.value.charCodeAt(0)))
+    clearctx()
+}
+
+
+function converttosvg(strokes, width, height, charcode){
+    let polylinetext=""
+    for (const stroke of strokes){
+        let polylinearr=[]
+        for (const coord of stroke){
+            polylinearr.push(`${coord.x},${coord.y}`);
+        }
+        polylinetext+=`<polyline points="${polylinearr.join(" ")}" fill="none" stroke="black" />\n`
+    } 
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">\n<title>${charcode}</title>\n${polylinetext}</svg>`
+}
