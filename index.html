@@ -7,10 +7,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="canvaspane">
     <canvas id="drawer"></canvas>
+    <div class="btns">
     <button onclick="clearctx()">clear</button>
     <input type="text" id="letter" maxlength="1">
     <button onclick="save()">Save</button>
+    </div>
+    </div>
+    <div class="gridmaster" id="gridmaster">
+        <div id="grid"></div>
+    <button onclick="importjson()">Import</button>
+    <button onclick="exportjson()">Export</button>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
