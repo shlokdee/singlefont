@@ -122,20 +122,56 @@ for (let i=0;i<26;i++){
 }
 for (let i=0;i<26;i++){
     const newdiv=document.createElement("div");
+        const newtitle=document.createElement("p");
+            newtitle.innerHTML=String.fromCharCode(97+i)
+
+
     if (fontsvgs[`${97+i}`]!==undefined){
         newdiv.innerHTML=fontsvgs[`${97+i}`]
+                        newtitle.innerHTML=""
+
     }
         newdiv.classList.add("gridboxes")
 
     grid.append(newdiv);
+        newdiv.append(newtitle);
+
 }
 for (let i=0;i<10;i++){
     const newdiv=document.createElement("div");
+        const newtitle=document.createElement("p");
+                    newtitle.innerHTML=String.fromCharCode(48+i)
+
+
     if (fontsvgs[`${48+i}`]!==undefined){
         newdiv.innerHTML=fontsvgs[`${48+i}`]
+                newtitle.innerHTML=""
+
     }
         newdiv.classList.add("gridboxes")
 
     grid.append(newdiv);
+        newdiv.append(newtitle);
+
 }
+}
+
+
+function importjson(){
+    
+}
+
+function exportjson(){
+    jason=JSON.stringify(fontsvgs,null,2);
+    const bob=new Blob([jason], {type:"application.json"});
+    const url=URL.createObjectURL(bob);
+
+    const link=document.createElement("a")
+    link.href=url
+    link.download="fontsvgs.json"
+    link.click()
+
+    URL.revokeObjectURL(url)
+
+
 }
