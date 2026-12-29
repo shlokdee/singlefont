@@ -88,7 +88,7 @@ function save(){
 }
 
 
-const fontsvgs={};
+let fontsvgs={};
 
 function converttosvg(strokes, width, height, charcode){
     let polylinetext=""
@@ -157,9 +157,36 @@ for (let i=0;i<10;i++){
 }
 
 
-function importjson(){
+function selectfile(accept='*/', multiple=false){
+    return new Promise((resolve)=>{
+        const input=document.createElement("input");
+        input.type='file'
+        input.accept=accept
+        input.multiple=false
+
+        input.onchange=()=>{
+            const files=Array.from(input.files);
+            resolve(multiple ? files: files[0] || null);
+        };
+
+        input.oncalcel=()=>{
+            resolve(multiple ? []: null);
+        };
+        input.click();
+
+    });
     
 }
+
+document.getElementById('importbtn').addEventListener('click', async ()=>{
+    const file = await selectfile(".json");
+    if (!file) return;
+    
+    const text=await file.text();
+    fontsvgs=JSON.parse(text);
+    drawgrid();
+})
+
 
 function exportjson(){
     jason=JSON.stringify(fontsvgs,null,2);
@@ -174,4 +201,11 @@ function exportjson(){
     URL.revokeObjectURL(url)
 
 
+}
+
+
+
+function clearboxes(){
+    fontsvgs={}
+    drawgrid()
 }
